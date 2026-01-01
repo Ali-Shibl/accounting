@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>  المشتريات </title>
+<script src="../../js/theme-init.js"></script>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+
+<div id="overlay"></div>
+<nav id="sidebar">
+  <a href="../dashboard/dashboard.html" class="sidebar-header">
+    <h1 class="fw-bold h4 mb-0">المحاسبة</h1>
+    <span class="fs-6">إدارة متقدمة</span>
+  </a>
+
+  <div id="sidebarMenu-container">
+  </div> <!-- هنا هيتم تحميل القائمة ديناميكي -->
+</nav>
+
+
+
+  <!-- المحتوى -->
+  <main class="content ">
+
+    <!-- Navbar -->
+<header class="main-navbar d-flex align-items-start px-3 py-3"
+        role="banner"
+        aria-label="الشريط العلوي للنظام">
+
+  <!-- العنوان والبحث -->
+  <div class="d-flex flex-column flex-grow-1">
+
+    <!-- كلمة بجانب الزر -->
+    <h1 class="fw-bold h3 mb-2" id="app-title">
+      نظام إدارة المحاسبة
+    </h1>
+
+    <!-- حقل البحث وزر البحث بجانبه -->
+    <form class="d-flex w-100"
+          role="search"
+          aria-labelledby="app-title">
+      
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="بحث عام في جميع الاقسام...."
+        aria-label="بحث عام في جميع الأقسام"
+        inputmode="search"
+        autocomplete="off"
+      >
+
+      <button
+        class="btn btn-success"
+        type="submit"
+        aria-label="تنفيذ البحث">
+        بحث
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- زر القائمة -->
+  <button
+    class="btn-main ms-3"
+    id="toggleSidebar"
+    type="button"
+    aria-label="فتح أو إغلاق القائمة الجانبية"
+    aria-controls="sidebar"
+    aria-expanded="false">
+    
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+</header>
+<div class="container py-4">
+
+
+<div class="d-flex flex-wrap gap-2 mb-4"
+     role="navigation"
+     aria-label="خيارات المشتريات">
+
+  <button class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#purchasePriceListModal"
+          type="button"
+          aria-label="فتح قوائم أسعار المشتريات">
+    <i class="fa-solid fa-tags me-1" aria-hidden="true"></i> قوائم أسعار المشتريات
+  </button>
+
+  <button class="btn btn-success"
+          data-bs-toggle="modal"
+          data-bs-target="#purchaseOrdersModal"
+          type="button"
+          aria-label="فتح طلبات الشراء">
+    <i class="fa-solid fa-clipboard-list me-1" aria-hidden="true"></i> طلبات الشراء
+  </button>
+
+  <button class="btn btn-secondary"
+          data-bs-toggle="modal"
+          data-bs-target="#purchaseInvoicesModal"
+          type="button"
+          aria-label="فتح فواتير الشراء">
+    <i class="fa-solid fa-file-invoice-dollar me-1" aria-hidden="true"></i> فواتير الشراء
+  </button>
+
+  <button class="btn btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#purchaseReturnsModal"
+          type="button"
+          aria-label="فتح مردود المشتريات">
+    <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i> مردود المشتريات
+  </button>
+
+  <button class="btn btn-warning"
+          data-bs-toggle="modal"
+          data-bs-target="#receiveMaterialsModal"
+          type="button"
+          aria-label="فتح استلام الموارد">
+    <i class="fa-solid fa-box-open me-1" aria-hidden="true"></i> استلام الموارد
+  </button>
+
+  <button class="btn btn-info"
+          data-bs-toggle="modal"
+          data-bs-target="#extraPurchaseExpensesModal"
+          type="button"
+          aria-label="فتح مصاريف شراء إضافية">
+    <i class="fa-solid fa-money-bill-wave me-1" aria-hidden="true"></i> مصاريف شراء إضافية
+  </button>
+
+  <button class="btn btn-dark"
+          data-bs-toggle="modal"
+          data-bs-target="#purchaseReportsModal"
+          type="button"
+          aria-label="فتح تقارير المشتريات">
+    <i class="fa-solid fa-chart-line me-1" aria-hidden="true"></i> تقارير المشتريات
+  </button>
+
+</div>
+
+
+<div class="modal fade" id="purchasePriceListModal">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">قوائم أسعار المشتريات</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-light">
+            <tr><th>#</th><th>اسم الصنف</th><th>سعر الشراء</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>شاشة 24 بوصة</td><td>3200 ج</td></tr>
+            <tr><td>2</td><td>كيبورد ميكانيكال</td><td>950 ج</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="purchaseOrdersModal">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">طلبات الشراء</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-striped text-center align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th><th>رقم الطلب</th><th>اسم المورد</th><th>الحالة</th><th>التاريخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td><td>PO-101</td><td>شركة المستقبل</td>
+              <td><span class="badge bg-success">تم الاستلام</span></td>
+              <td>2025-12-20</td>
+            </tr>
+            <tr>
+              <td>2</td><td>PO-102</td><td>مؤسسة التقنية</td>
+              <td><span class="badge bg-warning text-dark">قيد التنفيذ</span></td>
+              <td>2025-12-22</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="purchaseInvoicesModal">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">فواتير الشراء</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>#</th><th>رقم الفاتورة</th><th>اسم المورد</th><th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td><td>INV-P-001</td><td>شركة المستقبل</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary">
+                  <i class="fa-solid fa-eye"></i> عرض
+                </button>
+                <button class="btn btn-sm btn-outline-success">
+                  <i class="fa-solid fa-download"></i> PDF
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="purchaseReturnsModal">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">مردود المشتريات</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-hover text-center">
+          <thead class="table-light">
+            <tr><th>#</th><th>التاريخ</th><th>المبلغ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>2025-12-18</td><td>1200 ج</td></tr>
+            <tr><td>2</td><td>2025-12-21</td><td>600 ج</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="receiveMaterialsModal">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">استلام الموارد</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-striped text-center">
+          <thead class="table-light">
+            <tr><th>#</th><th>التاريخ</th><th>المواد المستلمة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>2025-12-23</td><td>شاشات – كيبورد – ماوس</td></tr>
+            <tr><td>2</td><td>2025-12-24</td><td>أجهزة لابتوب</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="extraPurchaseExpensesModal">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">مصاريف شراء إضافية</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered text-center">
+          <thead class="table-light">
+            <tr><th>#</th><th>التاريخ</th><th>المبلغ</th><th>السبب</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>2025-12-22</td><td>500 ج</td><td>شحن</td></tr>
+            <tr><td>2</td><td>2025-12-23</td><td>300 ج</td><td>تفريغ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="purchaseReportsModal">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">تقارير المشتريات</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-hover text-center">
+          <thead class="table-light">
+            <tr><th>#</th><th>التقرير</th><th>الفترة</th><th>الإجمالي</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>إجمالي المشتريات</td><td>ديسمبر 2025</td><td>120,000 ج</td></tr>
+            <tr><td>2</td><td>مصاريف إضافية</td><td>ديسمبر 2025</td><td>3,500 ج</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- زر إضافة صنف جديد -->
+
+<div class="d-flex gap-2 mb-3">
+  <!-- زر إضافة مشتريات جديد -->
+  <button class="btn-main d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addPurchaseModal">
+    <i class="fas fa-plus-circle me-2"></i> إضافة مشتريات جديد
+  </button>
+
+  <!-- زر استيراد من ملف -->
+  <button class="btn-out-main d-flex align-items-center" id="importFileBtn">
+    <i class="fas fa-file-import me-2"></i> استيراد من ملف
+  </button>
+</div>
+
+
+<!-- مودال إضافة مشتريات جديد بدون JS -->
+<div class="modal fade" id="addPurchaseModal" tabindex="-1" aria-labelledby="addPurchaseModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addPurchaseModalLabel">إضافة مشتريات جديد</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addPurchaseForm">
+          <!-- معلومات المشتريات -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="supplierName" class="form-label">المورد</label>
+              <input type="text" class="form-control" id="supplierName" placeholder="اسم المورد" >
+            </div>
+            <div class="col-md-6">
+              <label for="purchaseDate" class="form-label">التاريخ</label>
+              <input type="date" class="form-control" id="purchaseDate" >
+            </div>
+            <div class="col-md-6">
+              <label for="purchaseStatus" class="form-label">الحالة</label>
+              <select class="form-select" id="purchaseStatus" >
+                <option value="">اختر الحالة</option>
+                <option value="تم الدفع">تم الدفع</option>
+                <option value="قيد الانتظار">قيد الانتظار</option>
+                <option value="ملغي">ملغي</option>
+              </select>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- الأصناف (صفوف جاهزة) -->
+          <h6>الأصناف</h6>
+
+          <div class="row g-2 align-items-center">
+  <div class="col-md-4">
+    <input type="text" class="form-control" placeholder="اسم الصنف" id="itemName">
+  </div>
+  <div class="col-md-3">
+    <input type="number" class="form-control" placeholder="الكمية" id="itemQty">
+  </div>
+  <div class="col-md-3">
+    <input type="number" class="form-control" placeholder="السعر" id="itemPrice">
+  </div>
+  <div class="col-md-2 text-end">
+    <button type="button" class="btn btn-success btn-sm" id="addItemBtn">
+      <i class="fas fa-plus me-1"></i> إضافة صنف
+    </button>
+  </div>
+</div>
+
+
+         
+
+    <div class="resultCategories my-2">
+
+    </div>
+
+
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button type="submit" class="btn-main" form="addPurchaseForm" id="submitPurchase">حفظ المشتريات</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+<div class="row g-4 mb-2 mb-lg-3">
+
+  <!-- إجمالي المشتريات -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card blue h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">إجمالي المشتريات</h6>
+          <h3 class="fw-bold mb-0" id="total-purchases">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- المشتريات المكتملة -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card active h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">المشتريات المكتملة</h6>
+          <h3 class="fw-bold mb-0" id="completed-purchases">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-check-circle"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- المشتريات قيد الانتظار -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card warning h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">قيد الانتظار</h6>
+          <h3 class="fw-bold mb-0" id="pending-purchases">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-hourglass-half"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- متوسط الفاتورة -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card dark h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">متوسط الفاتورة</h6>
+          <h3 class="fw-bold mb-0" id="avg-invoice">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+
+<!-- جدول سجل المشتريات -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mt-4">
+  <div class="card-header bg-main py-3 px-4">
+    <h5 class="fw-bold mb-0">سجل المشتريات</h5>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-nowrap">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>المورد</th>
+          <th>التاريخ</th>
+          <th>عدد الأصناف</th>
+          <th>المبلغ</th>
+          <th>الحالة</th>
+          <th class="text-center">الإجراءات</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="fw-semibold">شركة الإلكترونيات</td>
+          <td>2025-12-15</td>
+          <td>5</td>
+          <td>25000</td>
+          <td><span class="badge bg-success">تم الدفع</span></td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-secondary" title="عرض التفاصيل">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td class="fw-semibold">مورد الحواسيب</td>
+          <td>2025-12-16</td>
+          <td>3</td>
+          <td>36000</td>
+          <td><span class="badge bg-warning">قيد الانتظار</span></td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-secondary" title="عرض التفاصيل">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </td>
+        </tr>
+
+        <!-- يمكنك إضافة المزيد من سجلات المشتريات هنا -->
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+</div>
+
+  </main>
+
+  <script src="../../layout/sidebar.js"></script>
+
+<!-- جدول -->
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables CSS & JS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- Buttons extension -->
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
+
+<!-- JSZip لتصدير Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../../js/app.js"></script>
+
+</body>
+</html>

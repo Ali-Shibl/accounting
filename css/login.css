@@ -1,0 +1,32 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f4f5;
+  background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+  background-repeat: repeat;
+}
+
+
+.login-card{
+          background: #ffffff1b;
+        
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+}
+.brand{
+font-size:26px;
+font-weight:700;
+color:var(--mian)
+}
+.form-control{
+        height:48px
+}
+
+
+
+

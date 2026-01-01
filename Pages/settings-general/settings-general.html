@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> الاعدادت</title>
+<script src="../../js/theme-init.js"></script>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="settings-general.css">
+</head>
+
+<body>
+
+
+ <div id="overlay"></div>
+<nav id="sidebar">
+  <a href="../dashboard/dashboard.html" class="sidebar-header">
+    <h1 class="fw-bold h4 mb-0">المحاسبة</h1>
+    <span class="fs-6">إدارة متقدمة</span>
+  </a>
+
+  <div id="sidebarMenu-container">
+  </div> <!-- هنا هيتم تحميل القائمة ديناميكي -->
+</nav>
+
+
+
+
+  <!-- المحتوى -->
+  <main class="content ">
+
+        <!-- Navbar -->
+<header class="main-navbar d-flex align-items-start px-3 py-3"
+        role="banner"
+        aria-label="الشريط العلوي للنظام">
+
+  <!-- العنوان والبحث -->
+  <div class="d-flex flex-column flex-grow-1">
+
+    <!-- كلمة بجانب الزر -->
+    <h1 class="fw-bold h3 mb-2" id="app-title">
+      نظام إدارة المحاسبة
+    </h1>
+
+    <!-- حقل البحث وزر البحث بجانبه -->
+    <form class="d-flex w-100"
+          role="search"
+          aria-labelledby="app-title">
+      
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="بحث عام في جميع الاقسام...."
+        aria-label="بحث عام في جميع الأقسام"
+        inputmode="search"
+        autocomplete="off"
+      >
+
+      <button
+        class="btn btn-success"
+        type="submit"
+        aria-label="تنفيذ البحث">
+        بحث
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- زر القائمة -->
+  <button
+    class="btn-main ms-3"
+    id="toggleSidebar"
+    type="button"
+    aria-label="فتح أو إغلاق القائمة الجانبية"
+    aria-controls="sidebar"
+    aria-expanded="false">
+    
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+</header>
+<div class="container py-4">
+
+<div class="d-flex  flex-wrap gap-3 mb-4"
+     role="navigation"
+     aria-label="إعدادات النظام السريعة">
+
+  <a href="../branches/branches.html"
+     class="btn btn-primary px-4"
+     aria-label="الانتقال إلى إدارة الفروع">
+    <i class="fa-solid fa-code-branch me-2" aria-hidden="true"></i>
+    الفروع
+  </a>
+
+  <a href="../currencies/currencies.html"
+     class="btn btn-success px-4"
+     aria-label="الانتقال إلى إدارة العملات">
+    <i class="fa-solid fa-coins me-2" aria-hidden="true"></i>
+    العملات
+  </a>
+<!-- ../financial-period/financial-period.html -->
+  <a href="#"
+     class="btn btn-warning px-4"
+     aria-label="الانتقال إلى الفترة المالية">
+    <i class="fa-solid fa-calendar-days me-2" aria-hidden="true"></i>
+    الفترة المالية
+  </a>
+
+  <!-- ../close-period/close-period.html -->
+  <a href="#"
+     class="btn btn-danger px-4"
+     aria-label="إغلاق الفترة المالية">
+    <i class="fa-solid fa-lock me-2" aria-hidden="true"></i>
+    إغلاق الفترة المالية
+  </a>
+
+  <a href="../permissions/permissions.html"
+     class="btn btn-info px-4"
+     aria-label="إدارة الصلاحيات">
+    <i class="fa-solid fa-user-shield me-2" aria-hidden="true"></i>
+    الصلاحيات
+  </a>
+
+  <!-- ../user-logs/user-logs.html -->
+  <a href="#"
+     class="btn btn-secondary px-4"
+     aria-label="عرض حركات المستخدمين">
+    <i class="fa-solid fa-clipboard-list me-2" aria-hidden="true"></i>
+    حركات المستخدمين
+  </a>
+
+  <!-- ../import-data/import-data.html -->
+  <a href="#"
+     class="btn btn-dark px-4"
+     aria-label="استيراد البيانات">
+    <i class="fa-solid fa-file-import me-2" aria-hidden="true"></i>
+    استيراد البيانات
+  </a>
+    <!-- زر النسخ الاحتياطي -->
+  <a href="#"
+     class="btn btn-secondary px-4"
+     aria-label="إجراء النسخ الاحتياطي">
+    <i class="fa-solid fa-database me-2" aria-hidden="true"></i>
+    النسخ الاحتياطي
+  </a>
+
+</div>
+
+
+
+<div class="card shadow-sm border border-2 rounded-4"
+     role="region"
+     aria-labelledby="general-settings-title">
+
+  <div class="card-body">
+    
+    <h4 class="fw-bold mb-4"
+        id="general-settings-title"
+        role="heading"
+        aria-level="2">
+      الإعدادات العامة
+    </h4>
+
+    <form id="generalSettingsForm"
+          aria-describedby="general-settings-desc"
+          novalidate>
+
+      <p id="general-settings-desc" class="visually-hidden">
+        نموذج تعديل الإعدادات العامة الخاصة بالشركة
+      </p>
+
+      <div class="row mb-3">
+
+        <div class="col-md-6 mb-3">
+          <label for="companyName" class="form-label">اسم الشركة</label>
+          <input
+            type="text"
+            class="form-control"
+            id="companyName"
+            placeholder="ادخل اسم الشركة"
+            autocomplete="organization"
+            aria-required="true"
+          >
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="taxNumber" class="form-label">رقم الضريبة</label>
+          <input
+            type="text"
+            class="form-control"
+            id="taxNumber"
+            placeholder="ادخل رقم الضريبة"
+            inputmode="numeric"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="phone" class="form-label">رقم الهاتف</label>
+          <input
+            type="tel"
+            class="form-control"
+            id="phone"
+            placeholder="ادخل رقم الهاتف"
+            inputmode="tel"
+            autocomplete="tel"
+          >
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">البريد الإلكتروني</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            placeholder="ادخل البريد الإلكتروني"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="address" class="form-label">العنوان</label>
+          <input
+            type="text"
+            class="form-control"
+            id="address"
+            placeholder="ادخل العنوان"
+            autocomplete="street-address"
+          >
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="fiscalYear" class="form-label">السنة المالية</label>
+          <input
+            type="text"
+            class="form-control"
+            id="fiscalYear"
+            placeholder="مثال: 2025"
+            inputmode="numeric"
+            aria-describedby="fiscalYearHint"
+          >
+        </div>
+
+      </div>
+
+      <button
+        type="submit"
+        class="btn-main w-100"
+        aria-label="حفظ الإعدادات العامة">
+        حفظ الإعدادات
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm my-4 border border-2 rounded-4"
+     role="region"
+     aria-labelledby="appearance-settings-title">
+
+  <div class="card-body">
+
+    <h5 class="fw-bold mb-4 d-flex align-items-center gap-2"
+        id="appearance-settings-title"
+        role="heading"
+        aria-level="2">
+      <i class="fa-solid fa-palette" aria-hidden="true"></i>
+      تفضيلات المظهر
+    </h5>
+
+    <!-- الوضع الفاتح -->
+    <div class="theme-option active"
+         id="lightModeBtn"
+         role="button"
+         tabindex="0"
+         aria-pressed="true"
+         aria-label="تفعيل الوضع الفاتح">
+      
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon light">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="fw-semibold text-dark">الوضع الفاتح</div>
+          <small class="text-muted">مظهر واضح ومريح للعين</small>
+        </div>
+      </div>
+
+      <i class="fa-solid fa-circle-check check" aria-hidden="true"></i>
+    </div>
+
+    <!-- الوضع الداكن -->
+    <div class="theme-option"
+         id="darkModeBtn"
+         role="button"
+         tabindex="0"
+         aria-pressed="false"
+         aria-label="تفعيل الوضع الداكن">
+      
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon dark">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </div>
+        <div>
+          <div class="fw-semibold">الوضع الداكن</div>
+          <small class="text-muted">مثالي للإضاءة المنخفضة</small>
+        </div>
+      </div>
+
+      <i class="fa-regular fa-circle check" aria-hidden="true"></i>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="card shadow-sm border border-2 rounded-4"
+     role="region"
+     aria-labelledby="users-management-title">
+
+  <div class="card-body">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <h4 class="fw-bold mb-0"
+          id="users-management-title"
+          role="heading"
+          aria-level="2">
+        اداره المستخدمين
+      </h4>
+
+      <!-- زر إضافة مستخدم -->
+      <button
+        class="btn-main"
+        data-bs-toggle="modal"
+        data-bs-target="#addUserModal"
+        type="button"
+        aria-label="إضافة مستخدم جديد">
+        إضافة مستخدم
+        <i class="fas fa-user-plus me-2" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- قائمة المستخدمين -->
+    <div class="user-list mb-3"
+         role="list"
+         aria-label="قائمة المستخدمين">
+
+      <!-- مستخدم 1 -->
+      <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded"
+           role="listitem">
+        <div>
+          <strong>علي محمد</strong>
+          <span aria-hidden="true"> - </span>
+          <span aria-label="البريد الإلكتروني">ali.m7md14@gmail.com</span>
+        </div>
+        <button
+          class="btn btn-sm btn-warning"
+          type="button"
+          aria-label="تعديل بيانات المستخدم علي محمد">
+          تعديل
+        </button>
+      </div>
+
+      <!-- مستخدم 2 -->
+      <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded"
+           role="listitem">
+        <div>
+          <strong>شروق محمد</strong>
+          <span aria-hidden="true"> - </span>
+          <span aria-label="البريد الإلكتروني">shrouk.m7md14@gmail.com</span>
+        </div>
+        <button
+          class="btn btn-sm btn-warning"
+          type="button"
+          aria-label="تعديل بيانات المستخدم شروق محمد">
+          تعديل
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Modal إضافة مستخدم -->
+<div class="modal fade"
+     id="addUserModal"
+     tabindex="-1"
+     aria-labelledby="addUserModalLabel"
+     aria-hidden="true"
+     data-bs-backdrop="static"
+     data-bs-keyboard="false"
+     role="dialog"
+     aria-modal="true">
+
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content form">
+
+      <div class="modal-header">
+        <h5 class="modal-title"
+            id="addUserModalLabel"
+            role="heading"
+            aria-level="2">
+          إضافة مستخدم جديد
+        </h5>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="إغلاق نافذة إضافة المستخدم">
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <form id="addUserForm"
+              aria-describedby="addUserFormDesc"
+              novalidate>
+
+          <p id="addUserFormDesc" class="visually-hidden">
+            نموذج إضافة مستخدم جديد إلى النظام
+          </p>
+
+          <div class="mb-3">
+            <label class="mb-2" for="userName">الاسم</label>
+            <input
+              type="text"
+              class="form-control"
+              id="userName"
+              placeholder="أدخل الاسم"
+              autocomplete="name"
+              aria-required="true"
+            >
+          </div>
+
+          <div class="mb-3">
+            <label class="mb-2" for="userEmail">البريد الإلكتروني</label>
+            <input
+              type="email"
+              class="form-control"
+              id="userEmail"
+              placeholder="أدخل البريد الإلكتروني"
+              autocomplete="email"
+              aria-required="true"
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="btn-main w-100"
+            aria-label="حفظ المستخدم الجديد">
+            حفظ
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+  </main>
+
+  <script src="../../layout/sidebar.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../../js/app.js"></script>
+<script src="settings-general.js"></script>
+
+</body>
+</html>

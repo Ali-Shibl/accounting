@@ -1,0 +1,589 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700&family=Changa:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap');
+
+
+*{
+    padding:0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+  text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #f7f7f7;
+}
+:root {
+  --font-changa: 'Changa', sans-serif;
+  --font-ibm: 'IBM Plex Sans Arabic', sans-serif;
+  --mian: rgb(27, 188, 134);      
+  --mian-dark: rgb(17, 145, 83); 
+  --mian-light: rgb(171, 234, 214);
+}
+/* global.css */
+
+/* الوضع الفاتح */
+html.light-mode {
+  --main-bg: #f2f2f2;
+  --main-color: #1b8c86;
+  --card-bg: #fff;
+  --text-color: #000;
+      --bg-headertable:rgb(20, 37, 34);
+  background-color: var(--main-bg);
+  color: var(--text-color);
+}
+
+/* الوضع الداكن */
+html.dark-mode {
+  --main-bg: #000000;
+  --main-color: #11a160;
+      --card-bg: #232a2e;
+  --text-color: #ffffff;
+  --bg-headertable:rgb(69, 87, 86);
+  background-color: var(--main-bg);
+  color: var(--text-color);
+}
+body {
+  background-color: var(--main-bg);
+  color: var(--text-color);
+}
+
+/* مثال للكروت */
+.card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+html, body {
+    font-family: var(--font-ibm);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.text-main{
+    color: var(--mian);
+}
+.bg-main{
+    background-color: var(--bg-headertable);
+    color: #fff;
+}
+    .btn-main{
+      background-color: var(--mian);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 25px;
+      outline: none;
+    }
+    .btn-out-main{
+      background-color: rgb(255, 255, 255);
+      color: var(--mian);
+      border: var(--mian) solid 1px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      outline: none;
+    }
+.btn-main:hover{
+        background:var(--mian-dark);
+    color:#fff;
+}
+
+.iti {
+  width: 100%;
+}
+
+.iti__selected-flag {
+  background-color: #f8f9fa;
+  border-right: 1px solid #ddd;
+  padding: 6px 10px;
+  border-radius: 6px ;
+}
+
+/* جعل الرابط النشط مميز */
+#sidebar .nav-link.active {
+  background: var(--mian);
+  color: #fff !important;
+  border-radius: 6px;
+}
+
+/* تحسين شكل الهوفر */
+#sidebar .nav-link{
+color: rgb(80, 77, 77);
+}
+#sidebar .nav-link:not(.active):hover {
+  background: #f1f1f1;
+  color: var(--mian) !important;
+  border-radius: 6px;
+    transform: translateX(3px);
+}
+
+    /* Sidebar */
+    #sidebar {
+      width: 250px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background: #ffffff;
+      border-left: 1px solid #e9ecef;
+      transition: all 0.5s ease-in-out;
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+
+    #sidebar.collapsed {
+      right: -250px;
+    }
+
+
+#sidebar .sidebar-header {
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, #226a56, #051010);
+  box-shadow: inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  color: white;
+}
+
+#sidebar .sidebar-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mian-light), transparent);
+}
+
+
+
+
+
+    #sidebar ul {
+      list-style: none;
+      padding: 10px;
+      margin: 0;
+      flex-grow: 1;
+    }
+
+
+
+
+
+
+    #sidebar ul li a {
+      display: block;
+      padding: 6px 20px;
+      color: #333;
+      text-decoration: none;
+      border-radius: .5rem;
+      transition: 0.3s;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+
+
+
+
+
+
+
+    /* Overlay للموبايل */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 1040;
+    }
+
+    #overlay.show {
+      display: block;
+    }
+
+    /* Navbar */
+.main-navbar {
+  height: auto;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-bg);
+  display: flex;
+  align-items: flex-start;
+  padding: 0.5rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(6px);
+}
+
+.main-navbar input.form-control {
+  flex: 1; /* حقل البحث ياخد أكبر مساحة ممكنة */
+}
+
+.main-navbar .btn {
+  min-width: 80px;
+}
+
+
+
+
+    .content {
+      margin-right: 250px;
+      transition: all 0.3s ease;
+    }
+
+
+    /* لما السايدبار يتقفل */
+    .collapsed ~ .content {
+      margin-right: 0;
+    }
+#toggleSidebar{
+        display: none;
+      }
+    /* للموبايل */
+    @media (max-width: 992px) {
+      #toggleSidebar{
+        display: block;
+      }
+      #sidebar {
+        right: -250px;
+      }
+      #sidebar.show {
+        right: 0;
+      }
+      .content {
+        margin-right: 0;
+
+      }
+    }
+
+
+    /* start */
+    /* ✅ تخصيص شكل شريط التمرير (scrollbar) */
+::-webkit-scrollbar {
+  width: 7px;                /* عرض الشريط العمودي */
+  height: 8px;               /* ارتفاع الشريط الأفقي */
+}
+
+/* خلفية المسار */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+/* شريط التمرير نفسه */
+::-webkit-scrollbar-thumb {
+  background: var(--mian);        /* نفس لون text-main */
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+/* عند تمرير الماوس عليه */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mian-dark);        /* أغمق شوي */
+}
+
+/* form */
+      /* start */
+    .form {
+          color: #000 !important;
+
+  border-radius: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+    .form label ,.modal-title{
+    color: #000 !important;
+
+}
+
+
+.form-control,
+ .form-select {
+  
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus,
+ .form-select:focus {
+    border: 1px solid var(--mian-dark);
+  box-shadow: none;
+}
+
+.btn-close {
+    box-shadow: none !important;
+        background-color: var(--mian-dark);
+
+}
+.btn-close:focus {
+    box-shadow: none !important;
+}
+.btn-close:hover {
+    color: #fff !important;
+    background-color: var(--mian-dark);
+
+}
+.modal-dialog-scrollable .modal-content {
+    max-height: 100%;
+    overflow: auto;
+}
+[type=email], [type=number], [type=tel], [type=url] {
+    direction: rtl;
+}
+
+/* table*/
+.table img {
+  width: 70px;
+  border-radius: 10px;    /* زوايا دائرية ناعمة */
+  object-fit: contain;     /* يحافظ على تناسب الصورة */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  background-color: #e4e3e3;
+  aspect-ratio: 1/1;
+}
+
+/* ✅ تأثير جميل عند تمرير الماوس */
+.table img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+}
+.table{
+  padding: 10px;
+}
+div.dataTables_wrapper {
+   padding: 10px;
+}
+
+/* تغيير شكل مربع البحث */
+.dataTables_filter input {
+    padding: 6px 12px;
+    border-radius: 0.375rem;  /* نفس راديوس Bootstrap */
+    border: 1px solid #dee2e6;
+        margin-right: 8px;      
+}
+table.dataTable{
+  margin: 0 !important;
+  width: 100% !important; 
+}
+
+
+/* تأثير عند التركيز */
+.dataTables_filter input:focus {
+    border-color: var(--mian);    /* تغيير لون الإطار عند التركيز */
+    box-shadow: 0 0 5px var(--mian-dark); /* ظل خفيف */
+    outline: none;             /* إزالة الخط الأزرق الافتراضي */
+}
+
+/* تغيير مكان التسمية "Search:" */
+.dataTables_filter label {
+    font-weight: bold;
+    margin-right: 8px;        /* مسافة بين التسمية والصندوق */
+    font-size: 14px;
+}
+
+.table-responsive::-webkit-scrollbar {
+  width: 8px;
+}
+.table-responsive::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background-color: #999;
+}
+
+table thead th,
+table tbody td {
+  vertical-align: middle;
+  text-align: center !important; /* لو حابب كل الأعمدة متوسطة */
+}
+
+/* الشكل الأساسي لكل الأزرار */
+div.dt-buttons > .dt-button,
+div.dt-buttons > div.dt-button-split .dt-button {
+    color: #fff !important;
+    border: none !important;
+    border-radius: 12px !important; /* زوايا مدورة */
+    padding: 8px 18px !important;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* زر Excel - أخضر */
+div.dt-buttons > .buttons-excel {
+    background: linear-gradient(135deg, #478a8f, #1e535b) !important;
+}
+div.dt-buttons > .buttons-excel:hover {
+    background: linear-gradient(135deg, #2d434a, #174d3e) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* زر Print - أزرق */
+div.dt-buttons > .buttons-print {
+    background: linear-gradient(135deg, #050b14, #3a4d5b) !important;
+}
+div.dt-buttons > .buttons-print:hover {
+    background: linear-gradient(135deg, #3c3c3c, #232222) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* زر ColVis - برتقالي */
+div.dt-buttons > .buttons-colvis {
+    background: linear-gradient(135deg, rgb(30, 90, 111), rgb(26, 38, 57)) !important;
+}
+div.dt-buttons > .buttons-colvis:hover {
+    background: linear-gradient(135deg, rgb(51, 51, 52), rgb(19, 61, 72)) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* تأثير الضغط على كل الأزرار */
+div.dt-buttons > .dt-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+div.dt-buttons  {
+   color: var(--card-bg) !important;
+}
+
+
+div.dt-button-collection {
+  max-height: 200px !important; 
+  height: -webkit-fill-available !important;
+  overflow-y: auto !important;  
+  background-color: #686a6a !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 5px !important;
+}
+
+div.dt-button-collection .dt-button:hover:not(.disabled) {
+    background: rgba(185, 185, 185, 0.1)!important;
+}
+div.dt-button-collection>div{
+  overflow: auto;
+    height: 100%;
+}
+div.dt-button-background{
+  background:none !important;
+}
+.modal div.dataTables_wrapper{
+  color: #000;
+} 
+.modal .modal-content{
+  color: #000;
+} 
+    @media (max-width:450px) {
+/* لجعل القائمة تظهر من اليمين */
+.dt-button-collection {
+    right: 0 !important;
+    left: auto !important;
+    text-align: right; /* لتنسيق النص */
+}
+    }
+
+        .card {
+      border: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .nav-tabs .nav-link.active {
+      background-color: var(--mian-dark);
+      color: white;
+    }
+    .nav-tabs .nav-link {
+      color: black;
+    }
+
+    .stat-card {
+  color: #fff;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  text-align: center;
+}
+/* ألوان مختلفة للكروت */
+.stat-card.blue {
+  background: linear-gradient(135deg,#5474cc,#2575fc);
+}
+.stat-card.active {
+  background: linear-gradient(135deg,#28a745,#5ccb8c);
+}
+.stat-card.dark {
+  background: linear-gradient(135deg,#3b3b3b,#838383);
+}
+.stat-card.lightbule{
+  background: linear-gradient(135deg,#4a7177,#10636e);
+}
+/* مرتجعات مرفوضة */
+.stat-card.danger {
+  background: linear-gradient(135deg, #e63946, #a4161a); /* أحمر فاتح → أحمر داكن */
+}
+
+/* مرتجعات قيد المراجعة */
+.stat-card.warning {
+  background: linear-gradient(135deg, #ffbe0b, #faa307); /* أصفر فاتح → برتقالي */
+}
+
+/* مرتجعات مقبولة */
+.stat-card.success {
+  background: linear-gradient(135deg, #06d6a0, #1baa67); /* أخضر فاتح → أزرق مائل للأخضر */
+}
+
+/* ألوان متدرجة */
+.stat-card.income { background: linear-gradient(135deg, #4b6cb7, #182848); color: #fff; }
+.stat-card.balance { background: linear-gradient(135deg, #413e3e, #2d2b2b); color: #fff; }
+.stat-card.sales { background: linear-gradient(135deg, #164b4f, #4d5055); color: #fff; }
+.stat-card.purchase { background: linear-gradient(135deg, #946224, #8b612c); color: #fff; }
+
+/* أيقونة كبيرة في الخلفية */
+.icon-bg {
+  position: absolute;
+  font-size: 6rem;
+  top: -20px;
+  right: -20px;
+  color: rgba(255,255,255,0.15);
+  z-index: 0;
+}
+
+
+
+/* نص و زر أمامي فوق الأيقونة */
+.stat-card h5, .stat-card p, .btn-report { 
+  position: relative; 
+  z-index: 2; 
+}
+
+/* زر التقرير */
+.btn-report {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.btn-report:hover {
+  background: rgba(115, 114, 114, 0.93);
+}
+
+

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرواتب</title>
+<script src="../../js/theme-init.js"></script>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body >
+<div id="overlay"></div>
+<nav id="sidebar">
+  <a href="../dashboard/dashboard.html" class="sidebar-header">
+    <h1 class="fw-bold h4 mb-0">المحاسبة</h1>
+    <span class="fs-6">إدارة متقدمة</span>
+  </a>
+
+  <div id="sidebarMenu-container">
+  </div> <!-- هنا هيتم تحميل القائمة ديناميكي -->
+</nav>
+
+
+
+  <!-- المحتوى -->
+  <main class="content ">
+
+    <!-- Navbar -->
+<header class="main-navbar d-flex align-items-start px-3 py-3"
+        role="banner"
+        aria-label="الشريط العلوي للنظام">
+
+  <!-- العنوان والبحث -->
+  <div class="d-flex flex-column flex-grow-1">
+
+    <!-- كلمة بجانب الزر -->
+    <h1 class="fw-bold h3 mb-2" id="app-title">
+      نظام إدارة المحاسبة
+    </h1>
+
+    <!-- حقل البحث وزر البحث بجانبه -->
+    <form class="d-flex w-100"
+          role="search"
+          aria-labelledby="app-title">
+      
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="بحث عام في جميع الاقسام...."
+        aria-label="بحث عام في جميع الأقسام"
+        inputmode="search"
+        autocomplete="off"
+      >
+
+      <button
+        class="btn btn-success"
+        type="submit"
+        aria-label="تنفيذ البحث">
+        بحث
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- زر القائمة -->
+  <button
+    class="btn-main ms-3"
+    id="toggleSidebar"
+    type="button"
+    aria-label="فتح أو إغلاق القائمة الجانبية"
+    aria-controls="sidebar"
+    aria-expanded="false">
+    
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+</header>
+
+<div class="container  py-3">
+
+
+<button class="btn-main d-flex align-items-center mb-3" data-bs-toggle="modal" data-bs-target="#salaryModal">
+  <i class="fas fa-plus-circle me-2"></i> إضافة راتب جديد
+</button>
+
+<div class="modal fade" id="salaryModal" tabindex="-1" aria-labelledby="salaryModalLabel" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="salaryModalLabel">إضافة راتب</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+
+      <form id="salaryForm">
+        <input type="hidden" id="salaryId">
+        <div class="modal-body">
+          <div class="row g-3">
+
+            <!-- اختيار الموظف -->
+            <div class="col-md-6">
+              <label for="salaryEmployee" class="form-label">الموظف</label>
+              <select class="form-select" id="salaryEmployee" required>
+                <option value="">اختر الموظف</option>
+                <option value="Ali">Ali Mohamed</option>
+                <option value="Sara">Sara Ahmed</option>
+                <option value="Mohamed">Mohamed Salah</option>
+              </select>
+            </div>
+
+            <!-- الشهر -->
+            <div class="col-md-3">
+              <label for="salaryMonth" class="form-label">الشهر</label>
+              <input type="month" class="form-control" id="salaryMonth" required>
+            </div>
+
+            <!-- الراتب الأساسي -->
+            <div class="col-md-3">
+              <label for="basicSalary" class="form-label">الراتب الأساسي</label>
+              <input type="number" class="form-control" id="basicSalary" placeholder="مثال: 5000" required>
+            </div>
+
+            <!-- البدلات -->
+            <div class="col-md-6">
+              <label for="allowances" class="form-label">البدلات</label>
+              <input type="number" class="form-control" id="allowances" placeholder="مثال: 500">
+            </div>
+
+            <!-- الخصومات -->
+            <div class="col-md-6">
+              <label for="deductions" class="form-label">الخصومات</label>
+              <input type="number" class="form-control" id="deductions" placeholder="مثال: 200">
+            </div>
+
+            <!-- الملاحظات -->
+            <div class="col-12">
+              <label for="salaryNotes" class="form-label">ملاحظات</label>
+              <textarea class="form-control" id="salaryNotes" rows="2" placeholder="مثال: راتب شهر ديسمبر"></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+          <button type="submit" class="btn-main">حفظ الراتب</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+  <div class="card-header bg-main py-3 px-4">
+    <h5 class="fw-bold mb-0">قائمة الرواتب</h5>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-nowrap">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>الموظف</th>
+          <th>الشهر</th>
+          <th>الراتب الأساسي</th>
+          <th>البدلات</th>
+          <th>الخصومات</th>
+          <th>الصافي</th>
+          <th>ملاحظات</th>
+          <th class="text-center">الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody id="salaryTable">
+        <tr>
+          <td>1</td>
+          <td>Ali Mohamed</td>
+          <td>2025-12</td>
+          <td>5000</td>
+          <td>500</td>
+          <td>200</td>
+          <td>5300</td>
+          <td>راتب شهر ديسمبر</td>
+          <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-outline-primary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+
+    <script src="../../layout/sidebar.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../../js/app.js"></script>
+
+
+</body>
+</html>

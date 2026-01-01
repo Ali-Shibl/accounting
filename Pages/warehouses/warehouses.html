@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>  المخازن </title>
+<script src="../../js/theme-init.js"></script>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+
+
+<div id="overlay"></div>
+<nav id="sidebar">
+  <a href="../dashboard/dashboard.html" class="sidebar-header">
+    <h1 class="fw-bold h4 mb-0">المحاسبة</h1>
+    <span class="fs-6">إدارة متقدمة</span>
+  </a>
+
+  <div id="sidebarMenu-container">
+  </div> <!-- هنا هيتم تحميل القائمة ديناميكي -->
+</nav>
+
+
+
+  <!-- المحتوى -->
+  <main class="content ">
+
+    <!-- Navbar -->
+<header class="main-navbar d-flex align-items-start px-3 py-3"
+        role="banner"
+        aria-label="الشريط العلوي للنظام">
+
+  <!-- العنوان والبحث -->
+  <div class="d-flex flex-column flex-grow-1">
+
+    <!-- كلمة بجانب الزر -->
+    <h1 class="fw-bold h3 mb-2" id="app-title">
+      نظام إدارة المحاسبة
+    </h1>
+
+    <!-- حقل البحث وزر البحث بجانبه -->
+    <form class="d-flex w-100"
+          role="search"
+          aria-labelledby="app-title">
+      
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="بحث عام في جميع الاقسام...."
+        aria-label="بحث عام في جميع الأقسام"
+        inputmode="search"
+        autocomplete="off"
+      >
+
+      <button
+        class="btn btn-success"
+        type="submit"
+        aria-label="تنفيذ البحث">
+        بحث
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- زر القائمة -->
+  <button
+    class="btn-main ms-3"
+    id="toggleSidebar"
+    type="button"
+    aria-label="فتح أو إغلاق القائمة الجانبية"
+    aria-controls="sidebar"
+    aria-expanded="false">
+    
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+</header>
+<div class="container py-4">
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStoreModal">
+    <i class="fa-solid fa-warehouse me-1"></i> إضافة مخزن
+  </button>
+
+<button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#categoriesTableModal">
+  <i class="fa-solid fa-boxes-stacked me-1"></i> فئات الأصناف
+</button>
+
+
+<button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#receiveItemsTableModal">
+  <i class="fa-solid fa-arrow-down me-1"></i> استلام مواد
+</button>
+
+
+<button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#issueItemsTableModal">
+  <i class="fa-solid fa-arrow-up me-1"></i> تسليم مواد
+</button>
+
+
+  <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#transferTableModal">
+  <i class="fa-solid fa-right-left me-1"></i> تحويلات مخزنية
+</button>
+
+
+  <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#adjustmentsModal">
+    <i class="fa-solid fa-scale-balanced me-1"></i> تسويات مخزنية
+  </button>
+
+  <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#openingBalanceModal">
+    <i class="fa-solid fa-layer-group me-1"></i> مخزن أول المدة
+  </button>
+
+  <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#offersModal">
+    <i class="fa-solid fa-tags me-1"></i> العروض
+  </button>
+
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#storeReportsModal">
+    <i class="fa-solid fa-chart-pie me-1"></i> تقارير المخازن
+  </button>
+<button class="btn btn-info mb-3" data-bs-toggle="modal" data-bs-target="#materialRequestModal">
+  <i class="fa-solid fa-boxes-stacked me-1"></i> طلب مواد
+</button>
+
+
+</div>
+<div class="modal fade" id="addStoreModal">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5>إضافة مخزن</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="addStoreForm">
+            <input type="hidden" id="StoreId">
+
+
+          <!-- اسم المخزن عربي -->
+          <div class="mb-3">
+            <label for="storeNameAr" class="form-label">اسم المخزن (عربي)</label>
+            <input
+              type="text"
+              id="storeNameAr"
+              class="form-control"
+              placeholder="اسم المخزن بالعربي"
+            >
+          </div>
+
+          <!-- اسم المخزن انجليزي -->
+          <div class="mb-3">
+            <label for="storeNameEn" class="form-label">اسم المخزن (English)</label>
+            <input
+              type="text"
+              id="storeNameEn"
+              class="form-control"
+              placeholder="Store Name in English"
+            >
+          </div>
+
+          <!-- رقم المخزن -->
+          <div class="mb-3">
+            <label for="storeNumber" class="form-label">رقم المخزن</label>
+            <input
+              type="number"
+              id="storeNumber"
+              class="form-control"
+              placeholder="رقم المخزن"
+            >
+          </div>
+
+          <!-- الفرع -->
+          <div class="mb-3">
+            <label for="storeBranch" class="form-label">الفرع</label>
+            <input
+              type="text"
+              id="storeBranch"
+              class="form-control"
+              placeholder="اسم الفرع"
+            >
+          </div>
+
+          <!-- ملاحظات -->
+          <div class="mb-3">
+            <label for="storeNotes" class="form-label">ملاحظات</label>
+            <textarea
+              id="storeNotes"
+              class="form-control"
+              rows="3"
+              placeholder="أي ملاحظات إضافية"
+            ></textarea>
+          </div>
+
+          <button type="submit" id="saveStoreBtn" class="btn btn-main w-100">
+            حفظ
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="categoriesTableModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-list me-2 text-primary"></i>
+          فئات الأصناف
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة -->
+        <button class="btn btn-primary mb-3" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة فئة
+        </button>
+
+        <!-- الجدول -->
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>التسلسل</th>
+                <th>اسم الفئة</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody id="categoriesTable">
+              <tr>
+                <td>1</td>
+                <td>حديد</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>أسمنت</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="addCategoryModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-boxes-stacked me-2 text-primary"></i>
+          اختيار فئات الأصناف
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+         <!-- اسم فئة الصنف -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">اسم فئة الصنف</label>
+          <input type="text" class="form-control" placeholder="مثال: مواد بناء">
+        </div>
+
+        <!-- التسلسل -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">التسلسل</label>
+          <input type="number" class="form-control" placeholder="مثال: 1">
+        </div>
+        <!-- Search -->
+        <input type="text" class="form-control modal-search mb-3" placeholder="ابحث عن صنف...">
+
+<div class="border rounded-3 p-3 mb-3" style="max-height: 220px; overflow:auto">
+
+  <!-- صنف -->
+  <div class="row align-items-center mb-2 category-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="حديد" id="cat1">
+        <label class="form-check-label fw-semibold" for="cat1">حديد</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية">
+    </div>
+  </div>
+
+  <!-- صنف -->
+  <div class="row align-items-center mb-2 category-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="أسمنت" id="cat2">
+        <label class="form-check-label fw-semibold" for="cat2">أسمنت</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية">
+    </div>
+  </div>
+
+  <!-- صنف -->
+  <div class="row align-items-center mb-2 category-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="خشب" id="cat3">
+        <label class="form-check-label fw-semibold" for="cat3">خشب</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية">
+    </div>
+  </div>
+
+  <!-- صنف -->
+  <div class="row align-items-center mb-2 category-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="دهانات" id="cat4">
+        <label class="form-check-label fw-semibold" for="cat4">دهانات</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية">
+    </div>
+  </div>
+
+</div>
+
+
+        <!-- Selected Tags -->
+        <div class="mb-3">
+          <small class="text-muted">الأصناف المختارة:</small>
+          <div id="selectedCategories" class="d-flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <!-- Action -->
+        <button class="btn btn-success w-100">
+          <i class="fa-solid fa-plus me-1"></i> إضافة الأصناف
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="receiveItemsTableModal">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-table me-2 text-info"></i>
+          جدول استلام المواد
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة -->
+        <button class="btn btn-success mb-3" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#receiveItemsModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة استلام
+        </button>
+
+        <!-- الجدول -->
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>رقم المادة</th>
+                <th>اسم المادة</th>
+                <th>الكمية المستلمة</th>
+                <th>الوحدة</th>
+                <th>فاتورة شراء رقم</th>
+                <th>المورد</th>
+                <th>المستلم</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr>
+                <td>MAT-101</td>
+                <td>حديد</td>
+                <td>50</td>
+                <td>طن</td>
+                <td>PUR-556</td>
+                <td>شركة الحديد المتحدة</td>
+                <td>أحمد علي</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>MAT-205</td>
+                <td>أسمنت</td>
+                <td>100</td>
+                <td>شيكارة</td>
+                <td>PUR-557</td>
+                <td>مصنع أسمنت مصر</td>
+                <td>محمد حسن</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="receiveItemsModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-arrow-down me-2 text-success"></i>
+          استلام مواد
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+                <!-- بيانات الاستلام -->
+        <div class="row g-3 mb-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">اسم الفرع</label>
+            <input type="text" class="form-control" placeholder="مثال: فرع الجيزة">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">التاريخ</label>
+            <input type="date" class="form-control">
+          </div>
+
+        </div>
+        <!-- Search -->
+        <input type="text" class="form-control modal-search mb-3" placeholder="ابحث عن مادة...">
+
+        <!-- Materials List -->
+        <div class="border rounded-3 p-3 mb-3" style="max-height:260px; overflow:auto">
+          <div class="row align-items-center mb-2 material-item">
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input material-check" type="checkbox" value="حديد" id="mat1">
+                <label class="form-check-label fw-semibold" for="mat1">حديد</label>
+              </div>
+            </div>
+            <div class="col-md-6 quantity-box d-none">
+              <input type="number" min="1" class="form-control" placeholder="الكمية المستلمة">
+            </div>
+          </div>
+
+          <div class="row align-items-center mb-2 material-item">
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input material-check" type="checkbox" value="أسمنت" id="mat2">
+                <label class="form-check-label fw-semibold" for="mat2">أسمنت</label>
+              </div>
+            </div>
+            <div class="col-md-6 quantity-box d-none">
+              <input type="number" min="1" class="form-control" placeholder="الكمية المستلمة">
+            </div>
+          </div>
+
+          <div class="row align-items-center mb-2 material-item">
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input material-check" type="checkbox" value="خشب" id="mat3">
+                <label class="form-check-label fw-semibold" for="mat3">خشب</label>
+              </div>
+            </div>
+            <div class="col-md-6 quantity-box d-none">
+              <input type="number" min="1" class="form-control" placeholder="الكمية المستلمة">
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Materials -->
+        <div class="mb-3">
+          <small class="text-muted">المواد المختارة:</small>
+          <div id="selectedMaterialsReceive" class="d-flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <!-- Action -->
+        <button class="btn btn-success w-100 mt-3">
+          <i class="fa-solid fa-check me-1"></i> تأكيد الاستلام
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="issueItemsTableModal">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-table me-2 text-warning"></i>
+          جدول تسليم المواد
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة -->
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-dismiss="modal" data-bs-target="#issueItemsModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة تسليم
+        </button>
+
+        <!-- الجدول -->
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>رقم المادة</th>
+                <th>اسم المادة</th>
+                <th>الكمية المُسلَّمة</th>
+                <th>الوحدة</th>
+                <th>فاتورة بيع رقم</th>
+                <th>العميل</th>
+                <th>مُسلِّمه</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <tr>
+                <td>MAT-301</td>
+                <td>حديد</td>
+                <td>40</td>
+                <td>طن</td>
+                <td>SALE-900</td>
+                <td>شركة المقاولون العرب</td>
+                <td>أحمد علي</td>
+                <td>
+                   <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>MAT-402</td>
+                <td>أسمنت</td>
+                <td>70</td>
+                <td>شيكارة</td>
+                <td>SALE-901</td>
+                <td>مؤسسة البناء الحديث</td>
+                <td>محمد حسن</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="issueItemsModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-arrow-up me-2 text-warning"></i>
+          تسليم مواد
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+         <!-- بيانات التسليم -->
+        <div class="row g-3 mb-3">
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">اسم الفرع</label>
+            <input type="text" class="form-control" placeholder="مثال: فرع المعادي">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">التاريخ</label>
+            <input type="date" class="form-control">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">رقم القائمة</label>
+            <input type="text" class="form-control" placeholder="ISS-2024-003">
+          </div>
+
+        </div>
+        <!-- Search -->
+        <input type="text" class="form-control modal-search mb-3" placeholder="ابحث عن مادة...">
+
+<!-- Materials List -->
+<div class="border rounded-3 p-3 mb-3" style="max-height:260px; overflow:auto">
+
+  <!-- مادة -->
+  <div class="row align-items-center mb-2 material-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="حديد" id="issue1">
+        <label class="form-check-label fw-semibold" for="issue1">حديد</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية المسلّمة">
+    </div>
+  </div>
+
+  <!-- مادة -->
+  <div class="row align-items-center mb-2 material-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="أسمنت" id="issue2">
+        <label class="form-check-label fw-semibold" for="issue2">أسمنت</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية المسلّمة">
+    </div>
+  </div>
+
+  <!-- مادة -->
+  <div class="row align-items-center mb-2 material-item">
+    <div class="col-md-6">
+      <div class="form-check">
+        <input class="form-check-input material-check" type="checkbox" value="خشب" id="issue3">
+        <label class="form-check-label fw-semibold" for="issue3">خشب</label>
+      </div>
+    </div>
+    <div class="col-md-6 quantity-box d-none">
+      <input type="number" min="1" class="form-control" placeholder="الكمية المسلّمة">
+    </div>
+  </div>
+
+</div>
+
+
+        <!-- Selected Materials -->
+        <div class="mb-3">
+          <small class="text-muted">المواد المختارة:</small>
+          <div id="selectedMaterialsIssue" class="d-flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <!-- Action -->
+        <button id="submitIssue" class="btn btn-warning w-100 mt-3">
+          <i class="fa-solid fa-paper-plane me-1"></i> تسليم المواد
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="transferTableModal">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-table me-2 text-secondary"></i>
+          جدول التحويلات المخزنية
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة -->
+        <button class="btn btn-success mb-3" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#transferModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة تحويل
+        </button>
+
+        <!-- الجدول -->
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>رقم القائمة</th>
+                <th>التاريخ</th>
+                <th>اسم الفرع</th>
+                <th>المخزن المرسل</th>
+                <th>المخزن المستقبل</th>
+                <th> الكمية المرسلة</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>INV-001</td>
+                <td>2024-06-01</td>
+                <td>فرع القاهرة</td>
+                <td>مخزن رئيسي</td>
+                <td>مخزن فرعي</td>
+                <td>  <button class="btn btn-sm btn-info viewQtyBtn" data-bs-toggle="modal" data-bs-target="#transferQtyModal" data-items='[{"name":"حديد","qty":2},{"name":"أسمنت","qty":1}]'>
+                    عرض
+                  </button></td>
+                <td>
+
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="transferQtyModal">
+  <div class="modal-dialog modal-md modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="fw-bold">تفاصيل الكمية المرسلة</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group" id="transferQtyList">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            حديد
+            <span class="badge bg-primary rounded-pill">2</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            أسمنت
+            <span class="badge bg-primary rounded-pill">5</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            خشب
+            <span class="badge bg-primary rounded-pill">10</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="transferModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header">
+        <h5 class="fw-bold">
+          <i class="fa-solid fa-right-left me-2 text-secondary"></i>
+          تحويلات مخزنية
+        </h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+          <!-- بيانات التحويل -->
+        <div class="row g-3 mb-3">
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">اسم الفرع</label>
+            <input type="text" class="form-control" placeholder="مثال: فرع القاهرة">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">المخزن المُرسل</label>
+            <select class="form-select">
+              <option value="">اختر المخزن</option>
+              <option>مخزن رئيسي</option>
+              <option>مخزن فرعي</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+          <label class="form-label fw-semibold"> المخزن المستقبل</label>
+          <select id="targetStore" class="form-select">
+            <option value="">اختر المخزن</option>
+            <option value="main">مخزن رئيسي</option>
+            <option value="branch">مخزن فرعي</option>
+          </select>
+        
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">التاريخ</label>
+            <input type="date" class="form-control">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">رقم القائمة</label>
+            <input type="text" class="form-control" placeholder="INV-2024-001">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">رقم المادة</label>
+            <input type="text" class="form-control" placeholder="MAT-101">
+          </div>
+
+        </div>
+
+
+        <!-- Search -->
+        <input type="text" class="form-control modal-search mb-3" placeholder="ابحث عن مادة...">
+
+        <!-- Materials List -->
+        <div class="border rounded-3 p-3 mb-3" style="max-height:260px; overflow:auto">
+          <div class="row align-items-center mb-2 material-item">
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input material-check" type="checkbox" value="حديد" id="tr1">
+                <label class="form-check-label fw-semibold" for="tr1">حديد</label>
+              </div>
+            </div>
+            <div class="col-md-6 quantity-box d-none">
+              <input type="number" min="1" class="form-control" placeholder="الكمية">
+            </div>
+          </div>
+
+          <div class="row align-items-center mb-2 material-item">
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input material-check" type="checkbox" value="أسمنت" id="tr2">
+                <label class="form-check-label fw-semibold" for="tr2">أسمنت</label>
+              </div>
+            </div>
+            <div class="col-md-6 quantity-box d-none">
+              <input type="number" min="1" class="form-control" placeholder="الكمية">
+            </div>
+          </div>
+
+          <div class="row align-items-center mb-2 material-item">
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input material-check" type="checkbox" value="خشب" id="tr3">
+                <label class="form-check-label fw-semibold" for="tr3">خشب</label>
+              </div>
+            </div>
+            <div class="col-md-6 quantity-box d-none">
+              <input type="number" min="1" class="form-control" placeholder="الكمية">
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Materials -->
+        <div class="mb-3">
+          <small class="text-muted">المواد المختارة:</small>
+          <div id="selectedMaterialsTransfer" class="d-flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <!-- Action -->
+        <button id="submitTransfer" class="btn btn-secondary w-100 mt-3">
+          <i class="fa-solid fa-right-left me-1"></i> تنفيذ التحويل
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="adjustmentsModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">التسويات المخزنية</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة تسوية -->
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addAdjustmentModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة تسوية
+        </button>
+
+        <!-- جدول المواد -->
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle" id="adjustmentsTable">
+            <thead class="table-light">
+              <tr>
+                <th>رقم المادة</th>
+                <th>اسم المادة</th>
+                <th>الوحدة</th>
+                <th>الكمية المتاحة</th>
+                <th>الكمية الفعلية</th>
+                <th>الفرق</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MAT-101</td>
+                <td>حديد</td>
+                <td>طن</td>
+                <td>50</td>
+                <td>55</td>
+                <td>+5</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>MAT-102</td>
+                <td>أسمنت</td>
+                <td>كجم</td>
+                <td>100</td>
+                <td>95</td>
+                <td>-5</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>MAT-103</td>
+                <td>خشب</td>
+                <td>قطعة</td>
+                <td>200</td>
+                <td>200</td>
+                <td>0</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="addAdjustmentModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">إضافة تسوية جديدة</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- بيانات التسوية -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">اسم الفرع</label>
+            <input type="text" id="branchName" class="form-control" placeholder="مثال: فرع القاهرة">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">التاريخ</label>
+            <input type="date" id="adjustmentDate" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">المخزن</label>
+            <select id="adjustmentStore" class="form-select">
+              <option value="">اختر المخزن</option>
+              <option value="main">مخزن رئيسي</option>
+              <option value="branch">مخزن فرعي</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">الحساب المقابل</label>
+            <input type="text" id="counterAccount" class="form-control" placeholder="مثال: حساب المخزون">
+          </div>
+        </div>
+
+
+        <!-- زر حفظ التسوية -->
+        <button id="saveAdjustmentBtn" class="btn btn-primary w-100 mt-3">
+          <i class="fa-solid fa-floppy-disk me-1"></i> حفظ التسوية
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="openingBalanceModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">مخزن أول المدة</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة مادة -->
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addOpeningBalanceModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة مادة
+        </button>
+
+        <!-- جدول المخزن -->
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle" id="openingBalanceTable">
+            <thead class="table-light">
+              <tr>
+                <th>رقم المادة</th>
+                <th>اسم المادة</th>
+                <th>الوحدة</th>
+                <th>الكمية</th>
+                <th>السعر</th>
+                <th>الإجمالي</th>
+                <th>تاريخ الإنتاج</th>
+                <th>تاريخ الانتهاء</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MAT-101</td>
+                <td>حديد</td>
+                <td>طن</td>
+                <td>50</td>
+                <td>1000</td>
+                <td>50,000</td>
+                <td>2025-01-01</td>
+                <td>2026-01-01</td>
+              </tr>
+              <tr>
+                <td>MAT-102</td>
+                <td>أسمنت</td>
+                <td>كجم</td>
+                <td>200</td>
+                <td>50</td>
+                <td>10,000</td>
+                <td>2025-01-10</td>
+                <td>2025-12-31</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="addOpeningBalanceModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">إضافة مادة للمخزن الأولي</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- بيانات المادة -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">اسم الفرع</label>
+            <input type="text" id="branchName" class="form-control" placeholder="مثال: فرع القاهرة">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">التاريخ</label>
+            <input type="date" id="balanceDate" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">المخزن</label>
+            <select id="balanceStore" class="form-select">
+              <option value="">اختر المخزن</option>
+              <option value="main">مخزن رئيسي</option>
+              <option value="branch">مخزن فرعي</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">الحساب المقابل</label>
+            <input type="text" id="counterAccount" class="form-control" placeholder="مثال: حساب المخزون">
+          </div>
+        </div>
+
+
+        <!-- زر حفظ المخزن -->
+        <button id="saveOpeningBalanceBtn" class="btn btn-primary w-100 mt-3">
+          <i class="fa-solid fa-floppy-disk me-1"></i> حفظ المادة
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="storeReportsModal">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5>تقارير المخازن</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-3">
+          <div class="col">
+            <select class="form-select">
+              <option>الحالة</option>
+              <option>متوفر</option>
+              <option>غير متوفر</option>
+            </select>
+          </div>
+          <div class="col">
+            <select class="form-select">
+              <option>اسم المخزن</option>
+              <option>مخزن رئيسي</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="table text-center">
+          <thead>
+            <tr><th>الصنف</th><th>الكمية المتوفرة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>حديد</td><td>120</td></tr>
+            <tr><td>أسمنت</td><td>80</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="offersModal">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">العروض</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة عرض -->
+        <button class="btn btn-success mb-3"
+                data-bs-toggle="modal"
+                data-bs-target="#addOfferModal"
+                data-bs-dismiss="modal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة عرض
+        </button>
+
+        <!-- جدول العروض الأساسي -->
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>اسم العرض</th>
+                <th>رقم المادة</th>
+                <th>اسم المادة</th>
+                <th>الوحدة</th>
+                <th>الكمية</th>
+                <th>المخزن</th>
+                <th>الفرع</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>عرض الصيف</td>
+                <td>MAT-101</td>
+                <td>حديد</td>
+                <td>طن</td>
+                <td>10</td>
+                <td>مخزن رئيسي</td>
+                <td>فرع القاهرة</td>
+                <td>
+                  <button class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="addOfferModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">إضافة عرض جديد</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- بيانات العرض -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">اسم العرض</label>
+            <input type="text" id="offerName" class="form-control" placeholder="مثال: عرض الصيف">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">من تاريخ</label>
+            <input type="date" id="offerStart" class="form-control">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">إلى تاريخ</label>
+            <input type="date" id="offerEnd" class="form-control">
+          </div>
+        </div>
+
+
+        <!-- زر حفظ العرض -->
+        <button id="saveOfferBtn" class="btn btn-primary w-100 mt-3">
+          <i class="fa-solid fa-floppy-disk me-1"></i> حفظ العرض
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="materialRequestModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">طلب مواد</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- زر إضافة مادة -->
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addMaterialRequestModal">
+          <i class="fa-solid fa-plus me-1"></i> إضافة مادة
+        </button>
+
+        <!-- جدول المواد -->
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle" id="materialRequestTable">
+            <thead class="table-light">
+              <tr>
+                <th>رقم المادة</th>
+                <th>اسم المادة</th>
+                <th>الوحدة</th>
+                <th>الكمية</th>
+                <th>مرسل من</th>
+                <th>مرسل إلى</th>
+                <th>الحالة</th>
+                <th>التحكم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- بيانات افتراضية -->
+              <tr>
+                <td>MAT-101</td>
+                <td>حديد</td>
+                <td>طن</td>
+                <td>10</td>
+                <td>مخزن رئيسي</td>
+                <td>فرع القاهرة</td>
+                <td>موافق عليه</td>
+                <td>
+                  <button class="btn btn-sm btn-danger removeRowBtn">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>MAT-102</td>
+                <td>أسمنت</td>
+                <td>كجم</td>
+                <td>50</td>
+                <td>مخزن فرعي</td>
+                <td>فرع الإسكندرية</td>
+                <td>قيد المراجعة</td>
+                <td>
+                  <button class="btn btn-sm btn-danger removeRowBtn">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="addMaterialRequestModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-4 shadow">
+
+      <div class="modal-header">
+        <h5 class="fw-bold">إضافة مادة للطلب</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+                <!-- بيانات الطلب -->
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">رقم الطلب</label>
+            <input type="text" id="requestNumber" class="form-control" placeholder="REQ-2026-001">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">اسم الفرع</label>
+            <input type="text" id="requestBranch" class="form-control" placeholder="فرع القاهرة">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">المخزن</label>
+            <select id="requestStore" class="form-select">
+              <option value="">اختر المخزن</option>
+              <option value="main">مخزن رئيسي</option>
+              <option value="branch">مخزن فرعي</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- زر حفظ المادة -->
+        <button id="saveMaterialRequestBtn" class="btn btn-primary w-100 mt-3">
+          <i class="fa-solid fa-floppy-disk me-1"></i> حفظ المادة
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- الزرارين -->
+<div class="d-flex gap-2 mb-4">
+
+  <!-- زر إضافة صنف جديد -->
+  <button class="btn-main d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addItemModal">
+  <i class="fas fa-plus-circle me-2"></i>  إضافة صنف جديد
+  </button>
+
+  <!-- زر تحديث المخزون -->
+ <button class="btn-out-main d-flex align-items-center" id="updateStockBtn">
+  <i class="fas fa-sync-alt me-2"></i> تحديث المخزون
+</button>
+
+</div>
+<!-- مودال إضافة صنف -->
+<div class="modal fade" id="addItemModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content rounded-3">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title">إضافة صنف جديد</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <form id="addItemForm">
+            <input type="hidden" id="addItemId">
+
+          <div class="row g-3">
+
+            <!-- ================== البيانات الأساسية ================== -->
+            <h6 class="text-muted fw-bold mt-2">البيانات الأساسية</h6>
+
+            <div class="col-md-6">
+              <label class="form-label">اسم الصنف</label>
+              <input type="text" class="form-control"
+                  id="itemName"   placeholder="أدخل اسم الصنف بشكل واضح">
+            </div>
+
+            <div class="col-md-6">
+  <label class="form-label">رقم المادة</label>
+  <input type="text"
+         class="form-control"
+         id="itemCode"
+         readonly
+         placeholder="يتم التوليد تلقائيًا">
+</div>
+
+
+            <div class="col-md-6">
+              <label class="form-label">فئة الصنف</label>
+              <select class="form-select" id="itemCategory">
+                <option value="">— اختر فئة الصنف —</option>
+                <option value="1">مواد خام</option>
+                <option value="2">مواد تامة الصنع</option>
+                <option value="3">مواد خدمية</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">الوحدة الرئيسية</label>
+              <div class="input-group">
+                <select class="form-select" id="mainUnit">
+                  <option value="">— اختر الوحدة —</option>
+                  <option value="piece">قطعة</option>
+                  <option value="kg">كيلو</option>
+                  <option value="box">كرتونة</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">الوحدة الصغرى</label>
+              <div class="input-group" >
+                <select class="form-select" id="subUnit">
+                  <option value="">— اختر الوحدة الصغرى —</option>
+                  <option value="gram">جرام</option>
+                  <option value="piece">قطعة</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">نسبة الوحدة الصغرى</label>
+              <input type="number" class="form-control"
+                   id="subUnitRatio"  placeholder="عدد الوحدات الصغرى داخل الوحدة الرئيسية">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">نوع الصنف</label>
+              <select class="form-select"  id="itemType">
+                <option value="">— اختر النوع —</option>
+                <option>مادة خام</option>
+                <option>مادة تامة الصنع</option>
+                <option>مادة خدمية</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+  <label class="form-label">الباركود</label>
+  <input type="text"
+         class="form-control"
+         id="barcode"
+         readonly
+         placeholder="يتم التوليد تلقائيًا">
+</div>
+
+
+            <div class="col-md-3">
+              <label class="form-label">سعر الشراء</label>
+              <input type="number" class="form-control"
+                   id="purchasePrice"  placeholder="سعر شراء الوحدة الرئيسية">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">سعر البيع</label>
+              <input type="number" class="form-control"
+                  id="salePrice"   placeholder="سعر بيع الوحدة الرئيسية">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">كمية إعادة الطلب</label>
+              <input type="number" class="form-control"
+                  id="reorderQty"  placeholder="الحد الأدنى للمخزون">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">أيام ركود المادة</label>
+              <input type="number" class="form-control"
+                     placeholder="عدد الأيام بدون حركة">
+            </div>
+
+            <!-- ================== بيانات المورد ================== -->
+            <h6 class="text-muted fw-bold mt-4">بيانات المورد والتخزين</h6>
+
+            <div class="col-md-6">
+              <label class="form-label">المورد</label>
+              <input type="text" class="form-control"
+                     placeholder="اسم المورد الأساسي">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">رمز المادة لدى المورد</label>
+              <input type="text" class="form-control"
+                     placeholder="الكود المعتمد عند المورد">
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">أماكن التخزين</label>
+              <input type="text" class="form-control"
+                     placeholder="مثال: مخزن رئيسي - رف A3">
+            </div>
+
+            <!-- ================== البيانات المحاسبية ================== -->
+            <h6 class="text-muted fw-bold mt-4">البيانات المحاسبية</h6>
+
+            <div class="col-md-6">
+              <label class="form-label">حساب المبيعات</label>
+              <input type="text" class="form-control"
+                     placeholder="حساب إيرادات الصنف">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">حساب تكلفة المبيعات</label>
+              <input type="text" class="form-control"
+                     placeholder="حساب تكلفة الصنف">
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+        <button class="btn btn-main type="submit" form="addItemForm" id="saveItemBtn">
+          حفظ الصنف
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="row g-4 mb-2 mb-lg-3">
+
+  <!-- إجمالي الأصناف -->
+  <div class="col-sm-6 col-xl-4">
+    <div class="card stat-card blue h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">إجمالي الأصناف</h6>
+          <h3 class="fw-bold mb-0" id="total-items">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-boxes"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- الأصناف قليلة المخزون -->
+  <div class="col-sm-6 col-xl-4">
+    <div class="card stat-card warning h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">الأصناف قليلة المخزون</h6>
+          <h3 class="fw-bold mb-0" id="low-stock-items">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- إجمالي الوحدات -->
+  <div class="col-sm-6 col-xl-4">
+    <div class="card stat-card dark h-100 shadow-sm border-0 rounded-4">
+      <div class="card-body d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+
+        <div>
+          <h6 class="fw-bold mb-1">إجمالي الوحدات</h6>
+          <h3 class="fw-bold mb-0" id="total-units">0</h3>
+        </div>
+
+        <div class="fs-1">
+          <i class="fas fa-cubes"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+<!-- جدول سجل المخازن -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mt-4">
+  <div class="card-header bg-main py-3 px-4">
+    <h5 class="fw-bold mb-0">سجل المخازن</h5>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-nowrap">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>اسم المخزن (عربي)</th>
+          <th>اسم المخزن (إنجليزي)</th>
+          <th>رقم المخزن</th>
+          <th>الفرع</th>
+          <th>ملاحظات</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>1</td>
+          <td class="fw-semibold">مخزن الأجهزة</td>
+          <td>Devices Store</td>
+          <td>ST-001</td>
+          <td>الفرع الرئيسي</td>
+          <td>يحتوي على أجهزة الكمبيوتر</td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td class="fw-semibold">مخزن القرطاسية</td>
+          <td>Stationery Store</td>
+          <td>ST-002</td>
+          <td>فرع المدينة</td>
+          <td>أدوات مكتبية فقط</td>
+        </tr>
+
+        <tr>
+          <td>3</td>
+          <td class="fw-semibold">مخزن الطوارئ</td>
+          <td>Emergency Store</td>
+          <td>ST-003</td>
+          <td>الفرع الخلفي</td>
+          <td>مخصص للاستخدام السريع</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+
+</div>
+
+  </main>
+
+  <script src="../../layout/sidebar.js"></script>
+
+<!-- جدول -->
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables CSS & JS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- Buttons extension -->
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
+
+<!-- JSZip لتصدير Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../../js/app.js"></script>
+<script src="warehouses.js"></script>
+
+</body>
+</html>

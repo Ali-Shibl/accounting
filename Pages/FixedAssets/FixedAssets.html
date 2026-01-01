@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>   اصول الثابتة</title>
+<script src="../../js/theme-init.js"></script>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body >
+<div id="overlay"></div>
+<nav id="sidebar">
+  <a href="../dashboard/dashboard.html" class="sidebar-header">
+    <h1 class="fw-bold h4 mb-0">المحاسبة</h1>
+    <span class="fs-6">إدارة متقدمة</span>
+  </a>
+
+  <div id="sidebarMenu-container">
+  </div> <!-- هنا هيتم تحميل القائمة ديناميكي -->
+</nav>
+
+
+
+  <!-- المحتوى -->
+  <main class="content ">
+
+    <!-- Navbar -->
+<header class="main-navbar d-flex align-items-start px-3 py-3"
+        role="banner"
+        aria-label="الشريط العلوي للنظام">
+
+  <!-- العنوان والبحث -->
+  <div class="d-flex flex-column flex-grow-1">
+
+    <!-- كلمة بجانب الزر -->
+    <h1 class="fw-bold h3 mb-2" id="app-title">
+      نظام إدارة المحاسبة
+    </h1>
+
+    <!-- حقل البحث وزر البحث بجانبه -->
+    <form class="d-flex w-100"
+          role="search"
+          aria-labelledby="app-title">
+      
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="بحث عام في جميع الاقسام...."
+        aria-label="بحث عام في جميع الأقسام"
+        inputmode="search"
+        autocomplete="off"
+      >
+
+      <button
+        class="btn btn-success"
+        type="submit"
+        aria-label="تنفيذ البحث">
+        بحث
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- زر القائمة -->
+  <button
+    class="btn-main ms-3"
+    id="toggleSidebar"
+    type="button"
+    aria-label="فتح أو إغلاق القائمة الجانبية"
+    aria-controls="sidebar"
+    aria-expanded="false">
+    
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+</header>
+
+    <div class="container  py-3">
+
+<!-- أزرار العمليات -->
+<div class="d-flex gap-2 mb-3 flex-wrap">
+  <button class="btn-main d-flex align-items-center" id="addAssetBtn">
+    <i class="fas fa-plus-circle me-2"></i> إضافة أصل ثابت
+  </button>
+
+  <button class="btn rounded-5 btn-success d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#purchaseAssetModal">
+    <i class="fas fa-cart-plus me-2"></i> شراء
+  </button>
+
+  <button class="btn rounded-5 btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#sellAssetModal">
+    <i class="fas fa-dollar-sign me-2"></i> بيع
+  </button>
+
+  <button class="btn rounded-5 btn-warning d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#transferAssetModal">
+    <i class="fas fa-exchange-alt me-2"></i> نقل
+  </button>
+
+  <button class="btn rounded-5 btn-danger d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#disposeAssetModal">
+    <i class="fas fa-trash me-2"></i> اتلاف
+  </button>
+
+  <button class="btn rounded-5 btn-secondary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#maintenanceAssetModal">
+    <i class="fas fa-tools me-2"></i> صيانة
+  </button>
+</div>
+
+<!-- مودال إضافة أصل ثابت -->
+<div class="modal fade" id="addAssetModal" tabindex="-1" aria-labelledby="addAssetLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addAssetLabel">إضافة أصل ثابت</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addAssetForm">
+                    <input type="hidden" name="id" id="AssetId">
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="assetName" class="form-label">اسم الأصل</label>
+              <input type="text" class="form-control" id="assetName" placeholder="مثال: جهاز كمبيوتر">
+            </div>
+            <div class="col-md-6">
+              <label for="assetStatus" class="form-label">الحالة</label>
+              <select class="form-select" id="assetStatus">
+                <option value="">اختر الحالة</option>
+                <option value="نشط">نشط</option>
+                <option value="تالف">تالف</option>
+                <option value="قيد الصيانة">قيد الصيانة</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button type="submit" class="btn-main" form="addAssetForm" id="saveAssetBtn">حفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال شراء أصل -->
+<div class="modal fade" id="purchaseAssetModal" tabindex="-1" aria-labelledby="purchaseAssetLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="purchaseAssetLabel">شراء أصل</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="purchaseAssetForm">
+          <div class="mb-3">
+            <label for="selectAssetPurchase" class="form-label">اختر الأصل</label>
+            <select class="form-select" id="selectAssetPurchase">
+              <option value="">اختر الأصل</option>
+              <option value="1">جهاز كمبيوتر</option>
+              <option value="2">طابعة</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="purchaseAmount" class="form-label">المبلغ</label>
+            <input type="number" class="form-control" id="purchaseAmount" placeholder="مثال: 5000">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button class="btn-main" form="purchaseAssetForm">تنفيذ الشراء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال بيع أصل -->
+<div class="modal fade" id="sellAssetModal" tabindex="-1" aria-labelledby="sellAssetLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="sellAssetLabel">بيع أصل</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="sellAssetForm">
+          <div class="mb-3">
+            <label for="selectAssetSell" class="form-label">اختر الأصل</label>
+            <select class="form-select" id="selectAssetSell">
+              <option value="">اختر الأصل</option>
+              <option value="1">جهاز كمبيوتر</option>
+              <option value="2">طابعة</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="sellAmount" class="form-label">المبلغ</label>
+            <input type="number" class="form-control" id="sellAmount" placeholder="مثال: 3000">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button class="btn-main" form="sellAssetForm">تنفيذ البيع</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال نقل أصل -->
+<div class="modal fade" id="transferAssetModal" tabindex="-1" aria-labelledby="transferAssetLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="transferAssetLabel">نقل أصل</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="transferAssetForm">
+          <div class="mb-3">
+            <label for="selectAssetTransfer" class="form-label">اختر الأصل</label>
+            <select class="form-select" id="selectAssetTransfer">
+              <option value="">اختر الأصل</option>
+              <option value="1">جهاز كمبيوتر</option>
+              <option value="2">طابعة</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="transferLocation" class="form-label">المكان الجديد</label>
+            <input type="text" class="form-control" id="transferLocation" placeholder="مثال: المكتب الجديد">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button class="btn-main" form="transferAssetForm">تنفيذ النقل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال اتلاف أصل -->
+<div class="modal fade" id="disposeAssetModal" tabindex="-1" aria-labelledby="disposeAssetLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="disposeAssetLabel">اتلاف أصل</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="disposeAssetForm">
+          <div class="mb-3">
+            <label for="selectAssetDispose" class="form-label">اختر الأصل</label>
+            <select class="form-select" id="selectAssetDispose">
+              <option value="">اختر الأصل</option>
+              <option value="1">جهاز كمبيوتر</option>
+              <option value="2">طابعة</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="disposeReason" class="form-label">سبب الإتلاف</label>
+            <textarea class="form-control" id="disposeReason" rows="2" placeholder="مثال: تلف الجهاز"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button class="btn-main" form="disposeAssetForm">تنفيذ الإتلاف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال صيانة أصل -->
+<div class="modal fade" id="maintenanceAssetModal" tabindex="-1" aria-labelledby="maintenanceAssetLabel" aria-hidden="true">
+  <div class="modal-dialog modal-md modal-dialog-scrollable">
+    <div class="modal-content rounded-3 form">
+      <div class="modal-header">
+        <h5 class="modal-title" id="maintenanceAssetLabel">صيانة أصل</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="maintenanceAssetForm">
+          <div class="mb-3">
+            <label for="selectAssetMaintenance" class="form-label">اختر الأصل</label>
+            <select class="form-select" id="selectAssetMaintenance">
+              <option value="">اختر الأصل</option>
+              <option value="1">جهاز كمبيوتر</option>
+              <option value="2">طابعة</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="maintenanceNotes" class="form-label">ملاحظات الصيانة</label>
+            <textarea class="form-control" id="maintenanceNotes" rows="2" placeholder="مثال: استبدال القرص الصلب"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger" data-bs-dismiss="modal">إلغاء</button>
+        <button class="btn-main" form="maintenanceAssetForm">حفظ الصيانة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- جدول الأصول الثابتة -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mt-3">
+  <div class="card-header bg-main py-3 px-4">
+    <h5 class="fw-bold mb-0">قائمة الأصول الثابتة</h5>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-nowrap" id="AssetsTable">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>اسم الأصل</th>
+          <th>الحالة</th>
+          <th class="text-center">الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="fw-semibold">جهاز كمبيوتر</td>
+          <td><span class="badge bg-success">نشط</span></td>
+          <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-outline-primary" title="تعديل">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" title="حذف">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-warning" title="اتلاف">
+                <i class="fa-solid fa-ban"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="fw-semibold">طابعة</td>
+          <td><span class="badge bg-warning">قيد الصيانة</span></td>
+          <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-outline-primary" title="تعديل">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" title="حذف">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-warning" title="اتلاف">
+                <i class="fa-solid fa-ban"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+
+
+</div>
+  </main>
+
+  <script src="../../layout/sidebar.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../../js/app.js"></script>
+<script src="FixedAssets.js"></script>
+
+
+</body>
+</html>
